@@ -112,11 +112,14 @@ public class MerchantStockController {
 
 
 
-    @GetMapping("/get-low-stock")
-    public ResponseEntity<?> getLowStock(){
+    @GetMapping("/get-low-stock/{merchantID}")
+    public ResponseEntity<?> getLowStock(@PathVariable String merchantID){
 
-        ArrayList<MerchantStock> lowStock = merchantStockService.getLowStock();
+        ArrayList<MerchantStock> lowStock = merchantStockService.getLowStock(merchantID);
 
+        if (lowStock == null){
+            return ResponseEntity.status(400).body(new ApiResponse("Merchant stock not found"));
+        }
         return ResponseEntity.status(200).body(lowStock);
     }
 

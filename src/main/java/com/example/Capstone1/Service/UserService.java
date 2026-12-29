@@ -220,7 +220,7 @@ public class UserService {
 
     // extra end point
 
-    public ArrayList<Product> getByBudget(String userID){
+    public ArrayList<Product> getByBalance(String userID){
                 ArrayList<Product> products = productService.getProducts();
                 ArrayList<Product> productsByBudget = new ArrayList<>();
 

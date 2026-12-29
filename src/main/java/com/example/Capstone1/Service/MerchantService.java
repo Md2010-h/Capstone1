@@ -9,10 +9,11 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 
 @Service
+@RequiredArgsConstructor
 public class MerchantService {
 
     ArrayList<Merchant> merchants = new ArrayList<>();
-
+    private final ProductService productService;
 
     public ArrayList<Merchant> getMerchants(){
         return merchants;
@@ -64,17 +65,18 @@ public class MerchantService {
 
 
     // extra end point 2
-    public int getTotalProductsSold(String merchantID) {
+    public String getTotalProductsSold(String merchantID) {
+
 
         for (int i = 0; i < merchants.size(); i++) {
 
             if (merchants.get(i).getMerchantID().equalsIgnoreCase(merchantID)) {
-
-                return merchants.get(i).getTotalProductsSold();
+                int totalProductSold = merchants.get(i).getTotalProductsSold();
+                return  merchants.get(i).getMerchantName() + " has sold " + totalProductSold +" products.";
             }
         }
 
-        return -1;
+        return null;
     }
 
 

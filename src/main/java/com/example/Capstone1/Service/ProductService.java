@@ -100,10 +100,10 @@ public class ProductService{
             }
 
 
-    public int getProductCountByCategory(String categoryID){
+    public ArrayList<Product> getProductByCategory(String categoryID){
 
         ArrayList<Category> categories = categoryService.getCategories();
-
+        ArrayList<Product> productsByCategory = new ArrayList<>();
         boolean foundCategoryID = false;
 
         for(int i=0; i<categories.size(); i++){
@@ -115,19 +115,18 @@ public class ProductService{
         }
 
         if(foundCategoryID == false){
-            return -1;
+            return null;
         }
 
-        int count = 0;
 
         for(int i=0; i<products.size(); i++){
 
             if(products.get(i).getCategoryID().equalsIgnoreCase(categoryID)){
-                count++;
+                productsByCategory.add(products.get(i));
             }
         }
 
-        return count;
+        return productsByCategory;
     }
 
 } // end service

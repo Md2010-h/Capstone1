@@ -90,16 +90,16 @@ public class ProductController{
                 }
 
 
-                @GetMapping("/get-product-count-by-category/{categoryID}")
-                public ResponseEntity<?> getProductCountByCategory(@PathVariable String categoryID){
+                @GetMapping("/get-product-by-category/{categoryID}")
+                public ResponseEntity<?> getProductByCategory(@PathVariable String categoryID){
 
-                    int count = productService.getProductCountByCategory(categoryID);
+                    ArrayList<Product> productsByCategory = productService.getProductByCategory(categoryID);
 
-                    if(count == -1){
+                    if(productsByCategory == null){
                         return ResponseEntity.status(400).body(new ApiResponse("Category ID not found"));
                     }
 
-                    return ResponseEntity.status(200).body(new ApiResponse("Total products: " + count));
+                    return ResponseEntity.status(200).body(productsByCategory);
                 }
 
 

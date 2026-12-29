@@ -74,13 +74,13 @@ public class MerchantController{
         @GetMapping("/get-total-products-sold/{merchantID}")
         public ResponseEntity<?> getTotalProductsSold(@PathVariable String merchantID) {
 
-            int totalProductsSold = merchantService.getTotalProductsSold(merchantID);
+            String totalProductsSold = merchantService.getTotalProductsSold(merchantID);
 
-            if (totalProductsSold == -1) {
+            if (totalProductsSold == null) {
                 return ResponseEntity.status(400).body(new ApiResponse("Merchant ID not found"));
             }
 
-            return ResponseEntity.status(200).body(new ApiResponse("Total products sold: " + totalProductsSold));
+            return ResponseEntity.status(200).body(new ApiResponse(totalProductsSold));
         }
 
 

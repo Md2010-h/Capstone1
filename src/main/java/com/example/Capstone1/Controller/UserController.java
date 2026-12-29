@@ -39,7 +39,7 @@ public class UserController {
         if (isAdded==true){
             return ResponseEntity.status(200).body(new ApiResponse("User added successfully"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("User ID duplicated"));
+        return ResponseEntity.status(400).body(new ApiResponse("User ID already exist"));
     } // end method
 
     @PutMapping("/update/{userID}")
@@ -120,15 +120,15 @@ public class UserController {
     // end point by budget
 
 
-    @GetMapping("/get-product-by-budget/{userID}")
-    public ResponseEntity<?> getByBudget(@PathVariable String userID){
-        ArrayList<Product> productsByBudget = userService.getByBudget(userID);
+    @GetMapping("/get-product-by-balance/{userID}")
+    public ResponseEntity<?> getByBalance(@PathVariable String userID){
+        ArrayList<Product> productsByBalance = userService.getByBalance(userID);
 
-        if (productsByBudget==null){
+        if (productsByBalance==null){
             return ResponseEntity.status(400).body(new ApiResponse("User ID not found"));
         }
 
-        return ResponseEntity.status(200).body(productsByBudget);
+        return ResponseEntity.status(200).body(productsByBalance);
     }
 
 

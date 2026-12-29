@@ -152,51 +152,35 @@ public class MerchantStockService {
     }
 
 
-    public ArrayList<MerchantStock> getLowStock(){
+    public ArrayList<MerchantStock> getLowStock(String merchantID){
 
         ArrayList<MerchantStock> lowStock = new ArrayList<>();
+        ArrayList<Merchant> merchants = merchantService.getMerchants();
 
-        for(int i=0; i<merchantStocks.size(); i++){
-
-            if(merchantStocks.get(i).getStock() <= 5){
-
-                lowStock.add(merchantStocks.get(i));
+        boolean foundMerchantID=false;
+        for (int i=0;i<merchants.size();i++){
+            if (merchants.get(i).getMerchantID().equals(merchantID)){
+                foundMerchantID=true;
+                break;
             }
+        }
+
+        if (foundMerchantID==true) {
+            for(int i = 0; i < merchantStocks.size(); i++) {
+                if (merchantStocks.get(i).getMerchantID().equals(merchantID) && merchantStocks.get(i).getStock()<=5) {
+                    lowStock.add(merchantStocks.get(i));
+                }
+
+            }
+        }
+        if (foundMerchantID==false){
+            return null;
         }
 
         return lowStock;
     }
 
 
-
-//        for (int i = 0; i < products.size(); i++) {
-//            if (products.get(i).getProductID().equalsIgnoreCase(productID)) {
-//                for (int j = 0; j < merchants.size(); j++) {
-//                    if (merchants.get(j).getMerchantID().equalsIgnoreCase(merchantID)) {
-//                        merchantStocks.get(j).setStock(merchantStocks.get(j).getStock() + amount);
-//                        return isIncreaseStock = 1;
-//                    }
-//                    return isIncreaseStock = 3;
-//                }
-//            }
-//            return isIncreaseStock = 2;
-//        }
-
-//        return isIncreaseStock = 4;
-//    }
-
-//        for (int i=0;i<merchantStocks.size();i++){
-//            if (merchantStocks.get(i).getProductID().equalsIgnoreCase(productID) && merchantStocks.get(i).getMerchantID().equalsIgnoreCase(merchantID)){
-//
-//                // logic here
-//                merchantStocks.get(i).setStock(merchantStocks.get(i).getStock() + amount);
-//                return isIncreaseStock = true;
-//
-//            }
-//        }
-//
-//        return isIncreaseStock = false;
-//
 
 
 
